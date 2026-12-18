@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShowWork — finds the step where your algebra went wrong</title>
+<meta name="description" content="Write your algebra working by hand. ShowWork reads it with an on-device neural network, checks every step exactly, and names the misconception behind a mistake. Works offline in English, Russian and Kazakh.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notebook</a>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" fill="#fff" stroke="#9db4d6" stroke-width="1.5"/><path d="M12 3v34" stroke="#d12f3b" stroke-width="1.6"/><path d="M17 21.5l4.2 4.6L31 14" fill="none" stroke="#1f7f4a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><span class="name">ShowWork</span><span class="tagline" data-t="tagline"></span></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-practice" aria-controls="practice" aria-selected="true" data-t="tab_practice"></button>
+    <button role="tab" id="tab-how" aria-controls="how" aria-selected="false" tabindex="-1" data-t="tab_how"></button>
+    <button role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1" data-t="tab_model"></button>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+    <button data-lang="kk" lang="kk" aria-pressed="false">KK</button>
+  </div>
+</header>
+
+<main id="main">
+<section id="practice" role="tabpanel" aria-labelledby="tab-practice">
+  <div class="desk">
+    <div class="page">
+      <div class="task">
+        <h1 class="task-line"><span class="verb" data-t="solve"></span> <span class="math big" id="problem"></span></h1>
+        <div class="task-actions">
+          <button class="btn" id="btn-new" data-t="new_problem"></button>
+          <label class="select"><span class="vh" data-t="level"></span><select id="level"></select></label>
+          <button class="btn quiet" id="btn-own" data-t="own_problem" aria-expanded="false" aria-controls="own"></button>
+          <button class="btn quiet" id="btn-example" data-t="example"></button>
+        </div>
+        <form class="own" id="own" hidden>
+          <label for="own-input" data-t="own_label"></label>
+          <input id="own-input" autocomplete="off" spellcheck="false" aria-describedby="own-hint own-error">
+          <button class="btn" type="submit" data-t="own_go"></button>
+          <button class="btn quiet" type="button" id="own-cancel" data-t="cancel"></button>
+          <p id="own-hint" class="hint" data-t="own_hint"></p>
+          <p id="own-error" class="error" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="sheet-wrap">
+        <div class="sheet" id="sheet">
+          <div class="rows" id="rows"></div>
+          <canvas id="ink" aria-hidden="true"></canvas>
+          <svg id="marks" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <div class="tools" role="toolbar" aria-label="Writing tools">
+        <div class="seg" role="group" aria-label="Tool">
+          <button id="tool-pen" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-t="pen"></span></button>
+          <button id="tool-eraser" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5h11M4.6 14.9l8.8-8.8a2 2 0 012.8 0l2.6 2.6a2 2 0 010 2.8l-7.7 7.7H8.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-t="eraser"></span></button>
+        </div>
+        <button id="tool-undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16M5 11.5h9a5 5 0 010 10h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="undo"></span></button>
+        <button id="tool-clear"><span data-t="clear"></span></button>
+        <span class="spacer"></span>
+        <button id="tool-xray" aria-pressed="false"><span data-t="xray"></span></button>
+        <button id="tool-type" aria-pressed="false"><span data-t="type"></span></button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+
+    <aside class="notes" aria-label="Feedback">
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="note" id="note" aria-live="polite"></div>
+      <div class="profile">
+        <h2 data-t="profile_head"></h2>
+        <ul id="profile"></ul>
+        <button class="btn quiet small" id="btn-summary" data-t="copy_summary"></button>
+      </div>
+    </aside>
+  </div>
+  <div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+</section>
+
+<section id="how" role="tabpanel" aria-labelledby="tab-how" hidden>
+  <div class="paper-col" id="how-body"></div>
+</section>
+
+<section id="model" role="tabpanel" aria-labelledby="tab-model" hidden>
+  <div class="paper-col" id="model-body"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><span data-t="built_by"></span> <a href="https://github.com/asthhh/showwork">github.com/asthhh/showwork</a></p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

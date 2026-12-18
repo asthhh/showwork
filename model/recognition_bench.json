@@ -1,0 +1,50 @@
+{
+ "neat": {
+  "byFont": {
+   "futural": {
+    "n": 200,
+    "accuracy": 1
+   },
+   "cursive": {
+    "n": 200,
+    "accuracy": 1
+   },
+   "rowmans": {
+    "n": 200,
+    "accuracy": 1
+   }
+  },
+  "accuracy": 1,
+  "n": 600,
+  "fails": []
+ },
+ "messy": {
+  "byFont": {
+   "futural": {
+    "n": 320,
+    "accuracy": 0.99375
+   },
+   "cursive": {
+    "n": 320,
+    "accuracy": 0.9875
+   },
+   "rowmans": {
+    "n": 320,
+    "accuracy": 0.99375
+   }
+  },
+  "accuracy": 0.9916666666666667,
+  "n": 960,
+  "fails": [
+   "futural: 2x+3=11 -> 2x+3=x",
+   "futural: x^2+9=25 -> 1/2+9=25",
+   "cursive: 2x+3=11 -> 2x+3=x",
+   "cursive: x(x-3)=0 -> 2-(x-3)=0",
+   "cursive: x^2+9=25 -> 252+9=25",
+   "cursive: x^2+9=25 -> 2-^2+9=25",
+   "rowmans: 2x+3=11 -> 2x+3=x",
+   "rowmans: x^2+9=25 -> 1/2+9=25"
+  ]
+ },
+ "lines": 40
+}
