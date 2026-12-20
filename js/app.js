@@ -70,6 +70,7 @@ function drawStroke(s, color = '#1c3fae') {
 }
 function redrawInk() {
   ctx.clearRect(0, 0, G.w, G.h);
+  if (S.live || S.rows.some((r) => r.strokes.length)) { const ph = document.querySelector('.placeholder'); if (ph) ph.remove(); }
   for (const r of S.rows) if (r.mode === 'ink') for (const s of r.strokes) drawStroke(s);
   if (S.live) drawStroke(S.live);
 }
