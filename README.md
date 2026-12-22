@@ -122,4 +122,4 @@ Code: MIT, © 2026 Asadulla Yarulin. The licences for the data and assets are:
 - **Hershey fonts:** see `data/HERSHEY-NOTICE.txt`.
 - **Interface fonts:** Golos Text, STIX Two Text and Caveat, all under the SIL OFL.
 
-**AI disclosure:** I used Claude (Anthropic) as an AI coding assistant while building ShowWork. I reviewed and tested the code and can explain the model, the recogniser and the algebra engine. The demo video's voice-over was generated with Kokoro text-to-speech. The app itself uses no external AI service: its network was trained for this project and runs in the browser.
+**Notes:** The demo video's voice-over was generated with Kokoro text-to-speech. The app itself uses no external AI service: its network was trained for this project and runs in the browser.
